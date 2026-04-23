@@ -1,0 +1,152 @@
+<div class="content-wrapper" style="min-height: 1172.56px;">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Conversación</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Conversations</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-md-9">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h2 class="card-title  position-absolute w-100 text-center m-0"><strong>  {{ sectionActual?.title }}: {{sectionActual?.description }}</strong></h2>
+
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                                    <i class="fas fa-minu"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="callout callout-info">
+                                <strong> Preguntas que se debe responder en este Capítulo!</strong>
+                            <br>
+                            <br>
+                            <hr>
+
+                                <div *ngFor="let question of sectionActual?.questions; let i = index">
+                                    <p>{{ question.text }}</p>
+                                    
+                                        <input
+                                            type="text"
+                                            [(ngModel)]="answers[i]"
+                                            placeholder="Escribe tu respuesta aquí"
+                                            class="form-control"
+                                        />
+                                </div>
+                                <br>
+                                <!--label for="inputName">Agregar detalle adicional <small>( No obligatorio )</small></label>
+                                <input type="text" id="inputName" class="form-control" -->
+                                <button type="button" class="btn btn-primary" (click)="enviarRespuestas()">
+                                    Enviar
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                
+                            </div>
+                            <div class="form-group">
+                                <label for="inputDescription">Respuesta editable</label>
+                                <textarea id="inputDescription" class="form-control" rows="15">
+                                        {{ reply }}
+                                </textarea>
+                            </div>
+                          
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="sticky-top mb-3">
+                         <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">uyuiy</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="btn-group" style="width: 100%; margin-bottom: 10px;">
+                                    <ul class="fc-color-picker" id="color-chooser">
+                                       <li *ngFor="let section of sections; let i = index">
+                                            <a class="text-primary" href="#">
+                                                <i class="fas fa-square"></i>
+                                                {{ section.title }}
+                                            </a>
+                                        </li>
+                                        <li><a class="text-warning" href="#"><i class="fas fa-square"></i></a></li>
+                                        <li><a class="text-success" href="#"><i class="fas fa-square"></i></a></li>
+                                        <li><a class="text-danger" href="#"><i class="fas fa-square"></i></a></li>
+                                        <li><a class="text-muted" href="#"><i class="fas fa-square"></i></a></li>
+                                    </ul>
+                                </div>
+                              
+                            </div>
+                        </div> 
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title"> Opciones </h4>
+                            </div>
+                            <div class="card-body">
+                                <!-- the events -->
+                                <div id="external-events">
+                                    <!-- <div class="external-event bg-success ui-draggable ui-draggable-handle"
+                                        style="position: relative;">Lunch</div>
+                                    <div class="external-event bg-warning ui-draggable ui-draggable-handle"
+                                        style="position: relative;">Go home</div> -->
+                                    <div class="external-event bg-info ui-draggable ui-draggable-handle"
+                                        style="position: relative;">Guardar respuesta y pasar al siguiente modulo</div>
+                                        <br>
+                                    <div class="external-event bg-primary ui-draggable ui-draggable-handle"
+                                        style="position: relative;">Regresar a módulo anterior</div>
+                                        <br>
+
+                                    <div class="external-event bg-success ui-draggable ui-draggable-handle"
+                                    style="position: relative;">Ver mi avance</div>
+                                        <br>
+
+                                   
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Create Event</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="btn-group" style="width: 100%; margin-bottom: 10px;">
+                                    <ul class="fc-color-picker" id="color-chooser">
+                                        <li><a class="text-primary" href="#"><i class="fas fa-square"></i></a></li>
+                                        <li><a class="text-warning" href="#"><i class="fas fa-square"></i></a></li>
+                                        <li><a class="text-success" href="#"><i class="fas fa-square"></i></a></li>
+                                        <li><a class="text-danger" href="#"><i class="fas fa-square"></i></a></li>
+                                        <li><a class="text-muted" href="#"><i class="fas fa-square"></i></a></li>
+                                    </ul>
+                                </div>
+                                <div class="input-group">
+                                    <input id="new-event" type="text" class="form-control" placeholder="Event Title">
+
+                                    <div class="input-group-append">
+                                        <button id="add-new-event" type="button" class="btn btn-primary">Add</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>

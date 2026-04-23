@@ -1,0 +1,49 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50">
+  <div class="max-w-md w-full bg-white shadow-lg rounded-lg p-8">
+
+    <!-- Título -->
+    <div class="text-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Verificar código</h2>
+      <p class="text-gray-500 text-sm">
+        Ingresa el código de 6 dígitos enviado a tu correo
+      </p>
+    </div>
+
+    <form [formGroup]="codeForm" (ngSubmit)="onSubmit()">
+
+  <!-- 👇 ESTO FALTABA -->
+  <div formArrayName="code" class="flex justify-between gap-2 mb-6">
+
+    <input *ngFor="let ctrl of codeControls; let i = index"
+      type="text"
+      maxlength="1"
+      class="w-12 h-12 text-center text-xl border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"
+      [formControlName]="i"
+      (input)="moveNext($event, i)"
+      (keydown)="movePrev($event, i)">
+      
+  </div>
+  
+    <!-- Error -->
+    <div *ngIf="error"  class="bg-red-100 text-red-700 px-4 py-2 rounded-lg text-sm text-center">
+      <strong>{{ error }}</strong>
+    </div>
+    <br>
+
+  <button type="submit"
+    class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+    Verificar código
+  </button>
+
+</form>
+
+
+    <!-- Footer -->
+    <p class="mt-6 text-center text-gray-500 text-sm">
+      <a routerLink="/login" class="text-blue-600 hover:underline">
+        Volver al inicio de sesión
+      </a>
+    </p>
+
+  </div>
+</div>

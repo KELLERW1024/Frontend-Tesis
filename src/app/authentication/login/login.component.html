@@ -1,0 +1,77 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+
+  <div class="bg-white shadow-lg rounded-xl p-10 w-[420px]">
+
+    <!-- Título -->
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-bold text-gray-800">
+        Iniciar Sesión
+      </h2>
+      <p class="text-gray-500 text-sm">
+        Ingrese sus credenciales para continuar
+      </p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
+
+      <!-- Email -->
+      <div>
+        <label class="block text-sm font-medium text-gray-600">
+          Correo electrónico
+        </label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="correo@universidad.edu"
+          class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none"
+           [ngClass]="{
+                        'border-red-500 text-red-600': loginForm.get('email')?.invalid && loginForm.get('email')?.touched,
+                        'border-gray-300': loginForm.get('email')?.valid || !loginForm.get('email')?.touched
+                      }"
+        />
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label class="block text-sm font-medium text-gray-600">
+          Contraseña
+        </label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="********"
+          class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none"
+        />
+      </div>
+
+      <!-- Olvidé contraseña -->
+      <div class="text-right text-sm">
+        <a routerLink="/forgot-password" class="text-blue-600 hover:underline">
+          ¿Olvidó su contraseña?
+        </a>
+      </div>
+      <div *ngIf="errorMessage" 
+          class="bg-red-100 text-red-700 px-4 py-2 rounded-lg text-sm text-center">
+          <strong>{{ errorMessage }}</strong>
+      </div>
+      <!-- Botón -->
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+      >
+        Iniciar sesión
+      </button>
+
+    </form>
+
+    <!-- Registro -->
+    <p class="text-center text-sm text-gray-500 mt-6">
+      ¿No tiene cuenta?
+      <a routerLink="/register" class="text-blue-600 hover:underline">
+        Registrarse
+      </a>
+    </p>
+
+  </div>
+
+</div>
