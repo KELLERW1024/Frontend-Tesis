@@ -1,6 +1,6 @@
 import { Component, NgModule } from '@angular/core';
 import { ConversationService } from '../services/conversation/conversation.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Section } from 'src/app/models/Section';
 import { FormsModule } from '@angular/forms';
 
@@ -13,7 +13,8 @@ import { FormsModule } from '@angular/forms';
 export class ExchangeComponent {
 
 
-  idPlan: number = 1; // ESTO SE OBTENDRA DE LA ELLECION DEL PLAN
+  idPlan!: number; // ESTO SE OBTENDRA DE LA ELLECION DEL PLAN
+  idConversation!: number; 
   plan : any = [];
   sections: Section[] = [];
 
@@ -25,15 +26,48 @@ export class ExchangeComponent {
 
   constructor(
     private conversationService: ConversationService,
-    private router: Router
-  ) {
+    private router: Router , 
+    private route: ActivatedRoute
+  ) {}
+  //======================================================================INIT =================================
+  ngOnInit() {
+    this.route.params.subscribe(params => {
+      this.idPlan = params['idplan'];
+      console.log(this.idPlan);
+    });
 
+    this.addConversation();
+    this.obtenerSectionPlan();
+  }
+
+  addConversation(){
+    this.conversationService.startConversation( this.idPlan ).subscribe ({
+      next: (resp: any) => {
+
+        this.idPlan = resp.subscription_id;
+        this.idConversation = resp.conversation_id;
+
+        console.log('DATA START => ',  resp );
+        console.log(resp);
+
+      },
+      error: (err: any) => {
+        console.error(err);
+      },
+      complete: () => {
+        console.log('Completado');
+      }
+    }) 
+  }
+
+  obtenerSectionPlan(){
     this.conversationService.obtienerDataPlan( this.idPlan ).subscribe ({
       next: (resp: any) => {
       this.plan = resp;
-      this.sections = (resp.data.sections ?? []).slice(0, -2);
+      this.sections = resp.data.sections ;
+      console.log('SectionS => ',  this.sections);
 
-      this.sectionActual = this.sections.find(s => s.progress == null) ?? null;
+      this.sectionActual = this.sections.find(s => s.progress == null) ?? null; // Se verifica donde este null en => conversation_section_progress
       this.questions = this.sectionActual?.questions;
 
       console.log('Section => ',  this.sectionActual );
@@ -47,7 +81,7 @@ export class ExchangeComponent {
         console.log('Completado');
       }
   
-    })  
+    }) 
   }
   validarRespuestasDeInputs(): boolean {
     if (!this.sectionActual?.questions) {
@@ -58,13 +92,17 @@ export class ExchangeComponent {
       this.answers[i] && this.answers[i].trim().length > 0
     );
   }
-  enviarRespuestas() {
+
+  conversationPayloadResponse() {
     console.log('Respuestas enviadas:', this.answers);
 
     if( !this.validarRespuestasDeInputs() ){ return }
 
     // aquí puedes armar el payload
     const payload =  { 
+        idPlan : this.idPlan ,
+        idSection : this.sectionActual?.id ,
+        idConversation : this.idConversation ,
         plan: this.plan.data.name,
         title: this.sectionActual?.title,
         description: this.sectionActual?.description,
@@ -91,13 +129,20 @@ export class ExchangeComponent {
     })  
   }
 
+  guardarRespuesta(){
 
-  onSubmit() { // pago realizado con exito 
+    //FORMATO 
+    const payload =  { 
+        idPlan : this.idPlan ,
+        idConversation: this.idConversation ,
+        idSection: this.sectionActual?.id , 
+        reply: this.reply
+    }
 
-    this.conversationService.obtienerDataPlan( this.idPlan ).subscribe ({
+    this.conversationService.guardarRespuestas( payload ).subscribe ({
       next: (resp: any) => {
       console.log(resp);
-      this.sections = resp.sections.slice(1) ;
+      this.obtenerSectionPlan();
       },
       error: (err: any) => {
         console.error(err);

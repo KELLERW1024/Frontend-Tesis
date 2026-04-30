@@ -37,9 +37,28 @@ export class ConversationService {
         })
       );*/
     }
+
+    startConversation( idPlan : number){
+        let headers = new HttpHeaders({
+            'Authorization': 'Bearer ' + this.authService.token
+        });
+
+        let URL = URL_SERVICIOS + "/conversation/startconversation";
+
+        return this.http.post(URL, 
+            { plan_id: idPlan }, 
+            { headers: headers }
+        );
+    }
     enviarContextoRespuestas( data: any ){
         let headers = new HttpHeaders({'Authorization': 'Bearer '+this.authService.token});
         let URL = URL_SERVICIOS+"/conversation";
+        return this.http.post(URL,data,{headers: headers});
+    }
+
+    guardarRespuestas( data: any ){
+        let headers = new HttpHeaders({'Authorization': 'Bearer '+this.authService.token});
+        let URL = URL_SERVICIOS+"/conversation/savereply";
         return this.http.post(URL,data,{headers: headers});
     }
 }

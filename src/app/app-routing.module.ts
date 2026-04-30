@@ -25,7 +25,7 @@ const routes: Routes = [
     component: LayoutComponent,
     children: [
       { path: 'dashboard-info', component: DashboardInfoComponent },
-      { path: 'exchange', component: ExchangeComponent }
+      { path: 'exchange/:idplan', component: ExchangeComponent }
     ]
   }
 ];
